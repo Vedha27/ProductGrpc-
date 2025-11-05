@@ -1,0 +1,51 @@
+﻿syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+package Products;
+
+option csharp_namespace = "PGrpc";
+
+service ProductService {
+  rpc AddProduct (CreateProductRequest) returns (ProductResponse);
+  rpc AddProductList(stream CreateProductRequest) returns (google.protobuf.Empty);
+  rpc GetProduct (GetProductRequest) returns (ProductResponse);
+  rpc GetAllProducts (google.protobuf.Empty) returns (stream ProductResponse);
+  rpc UpdateProduct (UpdateProductRequest) returns (ProductResponse);
+  rpc DeleteProduct (DeleteProductRequest) returns (google.protobuf.Empty);
+}
+
+message CreateProductRequest {
+  int32 product_id = 1;
+  string product_name = 2;
+  string description = 3;
+  double price = 4;
+  string category_name = 5;
+  string brand_name = 6;
+}
+
+message UpdateProductRequest {
+  int32 product_id = 1;
+  string product_name = 2;
+  string description = 3;
+  double price = 4;
+  string category_name = 5;
+  string brand_name = 6;
+}
+
+message GetProductRequest {
+  int32 product_id = 1;
+}
+
+message ProductResponse {
+  int32 product_id = 1;
+  string product_name = 2;
+  string description = 3;
+  double price = 4;
+  string category_name = 5;
+  string brand_name = 6;
+}
+
+message DeleteProductRequest {
+  int32 product_id = 1;
+}
